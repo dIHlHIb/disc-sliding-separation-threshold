@@ -1,0 +1,15 @@
+'Discs.identity' depends on axioms: [propext, Quot.sound]
+'Discs.clearance' depends on axioms: [propext, Quot.sound]
+'Discs.everyOrder' depends on axioms: [propext, Quot.sound]
+'Discs.rationalSlides' depends on axioms: [propext, Quot.sound]
+'Discs.distR' does not depend on any axioms
+'Discs.negL' does not depend on any axioms
+'Discs.component' depends on axioms: [propext, Quot.sound]
+'Discs.weights' depends on axioms: [propext, Quot.sound]
+'Discs.penalty' depends on axioms: [propext, Quot.sound]
+'Discs.translate' depends on axioms: [propext, Quot.sound]
+'Discs.pairSep' depends on axioms: [propext]
+'Discs.pairTight' depends on axioms: [propext]
+'Discs.pairCap' depends on axioms: [propext]
+'Discs.pairSlides' depends on axioms: [propext, Quot.sound]
+'Discs.capSharp' does not depend on any axioms

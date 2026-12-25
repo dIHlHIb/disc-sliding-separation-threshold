@@ -52,6 +52,19 @@ starts, targets = zip(*pairs)
 
 This example has 10,600 discs and is infeasible. Each pair contains two rational points in radius-one units. For an unlabeled input use the two point sets separately. To rebuild the paper, run `pdflatex -interaction=nonstopmode -no-shell-escape paper.tex` twice with Latin Modern installed and [rooms.pdf](rooms.pdf) alongside the source.
 
+## Partial Lean proof
+
+Lean proves the easy half of the threshold for rational data. If endpoints of
+different pairs are at least √(4 + h²) apart and every displacement is less than
+2h, then straight slides in any order do not touch another disc at any rational
+position along the slide. The same is proved for every number system with the
+listed ring and order laws. That the real numbers satisfy these laws is not
+proved in Lean. It does **not** prove the NP-completeness below the
+threshold, which is the main result, nor that the matching is forced.
+
+Run `sh check.sh` with Python 3 and Lean 4.19.0 on PATH, or set `LEAN` to the executable. It takes a few seconds. See
+[STATUS.md](STATUS.md) for the statement comparison.
+
 ## Limits and review
 
 The result concerns short matched relocations, with separation across all foreign endpoints. It gives no such threshold for arbitrary assignments, separation only within the two placements or hardness for straight-only paths. A short displacement may require a long detour. The strict cap matters if contact is forbidden. The hardness construction fits every fixed real lower promise below the threshold. The language statement uses rational bounds to make validation effective. Finite tests supplement the general proof.
