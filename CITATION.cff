@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript."
+title: "A sharp separation threshold for monotone disc sliding"
+authors:
+  - name: "dIHlHIb"
+type: software
+version: "1.0.0"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "A sharp separation threshold for monotone disc sliding"
+  authors:
+    - name: "dIHlHIb"
+  year: 2026
+  license: CC-BY-4.0

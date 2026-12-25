@@ -1,0 +1,23 @@
+h = 3/5 q = 1 - 10^(-3) separation > 2.08
+h = 4/5 q = 1 - 10^(-4) separation > 2.153
+h = 1 q = 1 - 10^(-3) separation > 2.23
+h = 1 q = 1 - 10^(-9) separation > 2.23606797
+h = 1 q = 1 - 10^(-24) separation > 2.23606797749978969640917
+at equality 36 6 6
+cage 3/5 door 0 14400 0 0
+cage 3/5 door 1 14400 60 0
+cage 4/5 door 0 14400 0 0
+cage 4/5 door 1 14400 60 0
+cage 1 door 0 14400 0 0
+cage 1 door 1 14400 60 0
+h = 3/5 drawings 40 transitions 811 ring orders 0 0 0 0 0
+h = 4/5 drawings 40 transitions 811 ring orders 0 0 0 0 0
+h = 1 drawings 40 transitions 811 ring orders 0 0 0 0 0
+[(1,)] cells 57 discs 5452 active 61 cuts 2 winning 1 sat 1
+full geometric witness checked 61
+[(1,), (-1,)] cells 112 discs 10600 active 118 cuts 4 winning 0 sat 0
+[(-1,), (-1,), (-1,)] cells 178 discs 16829 active 186 cuts 2 winning 1 sat 1
+[(2, -1), (1,), (-1,)] cells 277 discs 26222 active 291 cuts 8 winning 0 sat 0
+[(1, 2, 3), (-1, -2, -3)] cells 376 discs 35522 active 392 cuts 64 winning 12 sat 6
+[(3, -1), (2, 3), (1, 2)] cells 437 discs 41316 active 456 cuts 16 winning 5 sat 4
+generated 5452 pairs at 223606797749978969640917/100000000000000000000000 lower bound

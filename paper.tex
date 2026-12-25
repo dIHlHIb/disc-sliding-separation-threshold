@@ -1,0 +1,193 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A sharp separation threshold for monotone disc sliding},pdfauthor={dIHlHIb}}
+\usepackage[margin=0.94in]{geometry}
+\definecolor{ink}{RGB}{19,58,86}
+\definecolor{sea}{RGB}{0,104,100}
+\newcommand{\Title}[1]{{\color{ink}\sffamily\bfseries\LARGE #1\par}}
+\newcommand{\By}[1]{{\sffamily\small\color{sea}#1\par}\medskip}
+\newcommand{\Head}[1]{{\color{ink}\sffamily\bfseries\Large #1\par}}
+\newcommand{\Sub}[1]{\smallskip{\color{sea}\sffamily\bfseries #1\par}}
+\newcommand{\Eq}[1]{\par{\centering\color{ink}$\displaystyle #1$\par}}
+\newcommand{\Small}[1]{{\small #1\par}}
+\newcommand{\Fig}{\par\medskip\noindent\includegraphics[width=\linewidth]{rooms.pdf}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+\Title{A sharp separation threshold for monotone disc sliding}
+\By{dIHlHIb  /  December 2026}
+
+Abrahamsen and Halperin [1] ask about reaching an unlabeled placement by sliding each unit disc once. The earlier paper by dIHlHIb [2] proves NP-completeness using overlaps between different pairs to impose an order. We remove every such conflict. Even when every disc can be lifted directly to its own goal in any order, access by sliding can encode satisfiability. We determine the exact separation that guarantees success for short matched moves.
+
+\Sub{Prior work}
+Dumitrescu and Jiang [3] allow repeated moves within a total budget. Abellanas et al.~[4] study straight translations. Geft, Halperin and Nakar [5] use scheduling around a pivot and prove hardness results for squares. They note that if each robot has a path avoiding all other endpoints, any order works. This condition comes from \v{C}\'ap, Nov\'ak, Kleiner and Seleck\'y. In simple polygons, the separation bounds of Banyassady et al.~[6] include eventual partners. Farhana, Filtser and Goldshtein [7] discuss the $\sqrt{5}$ clearance from obstacles used by Solovey, Yu, Zamir and Halperin. Here we measure distances between endpoints of different pairs in the whole plane.
+
+\Sub{Model and theorem}
+The input consists of two sets of $n$ rational centers, encoded in binary. Within each placement the unit-radius discs are legal. One disc at a time moves along an arbitrary continuous path to a final target, at most once. Center distances must stay at least two, or strictly above two in the variant forbidding contact. There are no external obstacles.
+
+Join a start to a target at distance strictly less than two. Require this graph to consist of a perfect matching. Fix rational $3/5 \le h \le 1$. Require every matched distance to lie in $(0,2h)$. Let $\delta$ be the least distance between any endpoints of different pairs, with empty minimum infinite. Put $H=\sqrt{4+h^2}$.
+
+\Sub{Theorem}
+If $\delta \ge H$, the matching works by straight segments in every order. For every fixed rational $0 \le d < H$, feasibility restricted to $\delta \ge d$ is NP-complete. In fact the hard instances have $\delta > \max(2,d)$, just two displacement lengths and a fixed common coordinate denominator. Both statements hold for either contact convention and with the matching prescribed. At $h=1$ the threshold is $\sqrt{5}$.
+
+\Sub{Why equality is safe}
+At a first mismatched finish, an unused foreign target would still have its own disc strictly within two, and used targets remain occupied [2]. No site is shared, so each disc must move. The result also holds for exactly one move per disc. For a moving pair $a,b$, every other occupied center $p$ is an endpoint. For $0 \le u \le 1$,
+\Eq{|(1-u)a+ub-p|^2=(1-u)|a-p|^2+u|b-p|^2-u(1-u)|a-b|^2}
+\Eq{\ge H^2-|a-b|^2/4>4.}
+Strict displacement is what makes the last inequality strict. Checking all squared distances and listing the slides takes $O(n^2)$ rational operations and polynomial bit time. If zero-length pairs are also allowed in the at-most-once model, simply leave them fixed for this upper bound.
+
+\newpage
+\Head{1. Making a short move depend on a detour}
+\Sub{Scale and moving walls}
+All coordinates until the final scaling are nominal. Choose rational $q$ with $0.999 \le q < 1$, put $\eta=(1-q)/10$ and require
+\Eq{q(H-2\eta)>\max(2,d).}
+This works for every fixed $d<H$ by taking $q$ sufficiently close to one. Testing $q=1-10^{-k}$ for successive integers $k \ge 3$ needs only rational squares. Each wall post at $w$ has its own target $w+(\eta,0)$ in global axes. Multiply every coordinate by $q$. All other pairs have nominal length $2h$.
+
+We verify three bounds. First, nominal sites of different pairs, counting only $w$ for each post, are at least $H$ apart. Thus even a straight post move has clearance at least $q(H-2\eta)$ against stationary endpoints. Second, a segment joining two occupied nominal sites at distance at most four is forbidden throughout. Each point lies within two of an end, so its scaled distance to an actual center is at most $q(2+\eta)<2$. Third, a route clearing stationary nominal sites by 2.01 clears actual centers by at least $q(2.01-\eta)>2$. These bounds hold in every combination of post states. Another disc cannot move during a post slide.
+
+\Sub{Ports on a square grid}
+Use cells of side 120 centered at 120 times integer grid points. Rotations by right angles and reflections are allowed. An arm extends from a central room to a side midpoint, called a seam. In coordinates pointing inward from that seam, one active endpoint is $(h,0)$ and its mate is $(-h,0)$. Place one common pair of posts at $(0,\pm2)$ per used seam. The two kinds of arms have the following rails, with both signs.
+\Eq{D:\quad (0,\pm2),\ (3,\pm3),\ (6,\pm3),\ (9,\pm3),\ (12,\pm3)}
+\Eq{P:\quad (4.02,\pm2.02),\ (6.68,\pm3),\ (9.34,\pm3),\ (12,\pm3)}
+Continue at pitch three to the room. A demand $D$ has a permanent cap joining its two seam posts. A plug $P$ closes the two tips via its occupied endpoint $(h,0)$. Each closing link has squared length at most $3.42^2+2.02^2=15.7768$. A permanently open plug faces empty space and omits the seam posts and active pair.
+
+Each cap post is at distance $H$ from both seam endpoints. Cap posts are four apart, and the first step along a demand rail has length $\sqrt{10}$. The plug tips are over four from the cap and 4.04 apart. Their longitudinal gap from either endpoint is at least 3.02. The remaining steps have lengths from 2.66 to three, including the step with transverse change 0.98. Non-cap rail sites across the seam differ longitudinally by at least six. These observations give the claimed spacing and all required wall links. The cap also witnesses $\delta \le qH < H$.
+
+\newpage
+\Head{2. Which passages are possible?}
+\Sub{The two exits}
+The demand endpoint can travel inward along the axis, at least $H$ from the cap posts and three from the other rail posts. From the room, pass an open plug along the axis to $(2.01,0)$, turn to $(2.01,\pm9)$ and continue to $(0,\pm9)$. A moving plug starts at $(h,0)$ and can make the same turn. The axis clears the tips by 2.02. The turn stays 2.01 from both the tip and cap lines. A vacated plug sits at $(-h,0)$, at least $2.01+h$ from the through route near the turn. At transverse offset nine, follow either flank back along the arm, six clear of the rails.
+\Fig
+\Small{Left, a moving plug can exit on either side. Right, the conjunction core with arms truncated. Dots are posts. Red links close the lower chamber before the internal move. Green shows the bypass available afterwards. Coordinates are nominal, with $h=1$.}
+
+\Sub{Ordinary rooms}
+Place posts every three along the square of radius 12 in the maximum norm, including its corners. On each used side remove the midpoint and join the two neighboring posts to the arm rails. Use two or three arms including both kinds. The square and straight extensions have spacing at least three. Each axial route from the center clears these walls by three. Endpoints far out on other arms cannot obstruct it.
+
+Read a room in local time. A plug starts closed and opens on its event. A demand ends inside. If every plug is closed, walk around the square, replacing each gap by the two rails joined by the cap or the plug. This closed wall crosses the short segment of any demand once, transversely at the interior of its cap. Its odd crossing separates the mates, so even a path going arbitrarily far outside cannot work. With any plug open the demand can reach the center and escape via that plug.
+
+One plug and one demand give a relay. One plug can serve two demands independently, giving a fork. With two plugs and one demand, either plug suffices, giving an OR. We connect these local routes in Section 4.
+
+\newpage
+\Head{3. A room requiring two inputs}
+Use plugs to the north and east and a demand to the south. The vertical arms have rails at $x=\pm3$ down to height 12 from the north and up to height $-12$ from the south. The east rails at $y=\pm3$ end at $x=15$. Include the following posts, counting shared sites just once.
+
+\Sub{Walls and the internal event}
+On the left use $(-3,\pm3),(-3,\pm6),(-3,\pm9),(-3,\pm12)$ with an indentation at $(-1.5,0)$ between the nearest two. A divider has posts at $x=3$ and heights $\pm2,\pm5.3,\pm8.6,\pm12$. From $(3,\pm12)$ continue horizontally to $(15,\pm12)$ and then vertically to $(15,\pm3)$ with pitch three, matching signs. Introduce an internal move
+\Eq{Q:\quad (3-h,0)\to(3+h,0).}
+The divider links have lengths 4, 3.3 and 3.4. The squared lengths at the indentation are 11.25. The remaining wall links have length three. Core posts are at least three apart. The indentation is at least 3.5 from either endpoint of $Q$. Only the two middle divider posts approach an endpoint as closely as $H$.
+
+\Sub{Necessary conditions}
+A closed north plug seals the left chamber using the left wall, the southern cap and the divider. A closed east plug seals the right chamber using the divider and the two bent walls. Either boundary cuts the short segment of $Q$ once through the middle divider link. Thus $Q$ requires both plugs to be open.
+
+While $Q$ is pending, join
+\Eq{(-1.5,0)\to(3-h,0)\to(3,-2).}
+The link lengths are $4.5-h \le 3.9$ and $H$. Continue down the divider, around the southern cap and back up the left wall. The demand segment crosses this barrier once. Thus the demand requires $Q$ already done. It also requires an open north plug by the left chamber barrier. This last test follows from the others for complete orders, but matters for individual states when running backwards.
+
+\Sub{Clear paths}
+The left endpoint of $Q$ reaches the north axis through
+\Eq{(3-h,0),\ (0.75,0),\ (0.75,6),\ (0,6).}
+The right endpoint runs east along its axis. After $Q$, connect $(0,-6)$ to $(0,6)$ by way of $(0.75,-6)$ and $(0.75,6)$. The vertical bypass has clearance 2.25 from indentation and divider, and at least 2.85 horizontally from the parked disc. The end connectors clear both walls by at least 2.25. Along the horizontal departures the central posts have distance at least $H$, the indentation at least 2.25. Other axial portions clear the walls by at least three until the special seam regions.
+
+\newpage
+\Head{4. Composing rooms without a common exterior}
+\Sub{The outer routes}
+In each cell keep the perimeter of the square of radius 24 except for the open interval between the two flanks of each used arm. For example, remove the interval from $(24,-9)$ to $(24,9)$ on a used east side, keeping its ends. The remainder connects the facing flanks of cyclically consecutive arms. It clears the core by at least nine since the core extends to at most 15, and the rails by at least six. Continue each flank from this perimeter to its seam. Within 12 of a cell side, every nominal feature or path is confined to within nine of the normal through its midpoint. Thus only the facing arm can matter there, already accounted for at the seam. A permanent opening has no opposing arm.
+
+\Sub{Local time and the four connections}
+Use two circuits. The first reads the physical order. The second exchanges active starts and goals and reads the order backwards. Post states are immaterial. In either local clock a signal travels from a demand at the sender to a plug at the receiver. Physically in the first circuit this single event moves from plug to demand. In the second the physical direction is reversed. Remove the moving disc when testing a path.
+
+\Sub{A demand next to a plug}
+In an ordinary room any chosen open plug and the demand are consecutive on at least one side because there are at most three arms. From the demand reach the plug through the center. Exit on the facing flank and follow the perimeter and the demand flank to the seam. In the conjunction the bottom demand uses the bypass and the north plug via the west perimeter. The moving plug in the neighboring cell can reach either flank there. Concatenation gives the desired path.
+
+\Sub{Internal move}
+Connect the two departures of $Q$ via the open north and east plugs, using the northeast perimeter corner and their facing flanks.
+
+\Sub{Plug against plug}
+Across the two circuits a shared plug event opens both plugs in their respective local times. The disc leaves one mouth and closes the other in physical time. Each endpoint can reach either common seam flank. There is no precondition, even if all other ports are closed. Include the two shared seam posts.
+
+\Sub{Demand against demand}
+A single shared event $B$ joins the circuits at two relays. Each must have its own plug open. Each relay has only two arms, so either flank of its demand can be reached from its plug by going around the appropriate side. Choose a common flank at the seam.
+
+This proves sufficiency for all the connections used below. The closed walls gave necessity independently of the outside. Thus the room tests characterize complete orders, with post moves freely interleaved.
+
+\newpage
+\Head{5. From a signed formula to the grid}
+By Pilz [8, Definition 1 and Theorem 10], Linked Planar 3-SAT is NP-complete with a given cycle through clauses then variables, positive occurrences inside, negative outside, and at most three incident clauses per variable. Clauses of size at most three include short clauses. Remove tautologies and duplicate literals while retaining the order. Replace trivial cases by $(x)$ or by the two clauses $(x),(\neg x)$ as appropriate.
+
+Cut the cycle before the clauses. In this order independent edges of one sign cannot alternate since arcs on the same side would cross. Cycle incidences can run alongside the cycle. Use the ordered drawing idea of [2], with positive wires above and negative below. Insert a relay at every intermediate grid cell, including bends.
+
+\Sub{Two circuits on one row}
+Use a single horizontal row. Clauses transmit from left to right in physical time and variables from right to left in reversed time. At each vertex split the row signal into two branches. Each branch takes the conjunction of the row signal with one sign input. Merge by OR. For clauses omit absent branches, reducing split and merge to relays if needed. For variables keep both branches with a permanent opening for each absent sign.
+
+The first split of each circuit has a permanent input. Feed each merge into the next split. Send the final outputs to the two relays of $B$. For every present variable sign join its conjunction input by a shared plug event to a relay in the clause circuit. This relay distributes the signal by forks to the occurrences. ORs combine same-sign occurrences at a clause. All incidence wiring belongs to the clause circuit.
+
+\Sub{Cell indices}
+Number vertices from zero. Write $x=12j$ at vertex $j$, $s=1$ for a clause and $s=-1$ for a variable, $z=1$ for positive and $z=-1$ for negative. Connect the split to the merge on each retained branch along
+\Eq{(x-2s,0),\ (x-2s,2z),\ (x,2z),\ (x+2s,2z),\ (x+2s,0).}
+The middle cell is a conjunction. Map its local offsets $(u,v)$ to $(-sv,zu)$. Its east input then faces away from the row. Join consecutive vertices along height zero. The extreme initial openings face outwards. Relative to the last clause abscissa the final merges are at offsets 2 and 10, leaving space for the bridge relays at offsets 5 and 6.
+
+At a present variable sign the occurrence relay is at $(x,3z)$. Measure height outward. With one incidence extend axially from this relay or the clause conjunction. With more, extend to a fork or OR at offset and height $(0,5)$. For two, turn the arms outward at offsets $-1,1$. For three turn the left arm outward at $-2$ and take the other via $(1,5)$ to a second node at $(1,7)$, turning its arms outward at 0 and 2.
+
+\newpage
+\Head{6. Why the bridge decides satisfiability}
+\Sub{Finishing the layout}
+Assign leaf columns from left to right by decreasing index of the opposite vertex. At a clause the farther variable gets the left column. At a variable the earlier clause gets the right column. Shared ends thus become nested. Independent intervals remain disjoint or nested on each side, since the vertex strips of half-width two are disjoint. At degree three the reused axial column starts at height seven above the trunk ending at five.
+
+Join each pair of columns by a horizontal run at a distinct height starting at nine, in increasing order of span, breaking ties arbitrarily. Each enclosing run passes above the ends of all enclosed verticals. There are no unintended shared cells. Absent variable signs face empty cells. For $N$ vertices there are $O(N)$ incidences, rows and columns, hence $O(N^2)$ cells with constantly many discs each. Scaling gives a polynomial construction with a common denominator depending only on the fixed parameters and numerators of magnitude $O(N)$.
+
+\Sub{Extracting an assignment}
+Call a present sign early if its shared plug event precedes $B$ in physical time. In the clause order trace backwards from $B$. The last relay has an earlier input. Each merge needs an earlier branch, which required its internal move and hence both the preceding row signal and its sign input. Recursing on the row visits every clause. Following the other input back through ORs, forks and relays gives an early sign occurring in that clause.
+
+Read the variable order backwards from physical time, including $B$, and apply the same predecessor trace in that local clock. Every variable has an absent sign or a sign supplied before $B$ in that clock, hence after $B$ physically. Opposite signs cannot both be early. Set early signs true and choose remaining variables arbitrarily.
+
+\Sub{Realizing an assignment}
+Given a satisfying assignment, supply the present true signs first on the clause side and the present false signs first in variable local time. In each circuit propagate all enabled private events before taking $B$ or supplying any further signs. Every clause has a true sign. Every variable has a false sign or an opening for the missing false sign. A branch at every vertex can therefore transmit the row signal. Take $B$, supply all remaining signs and finish both acyclic circuits. Late inputs are allowed even after outputs.
+
+Write the two local orders as $L_0,B,L_1$ and $R_0,B,R_1$. Let $P$ delete the shared plug events and let $T$ reverse a list. Use the physical order
+\Eq{T(R_1),\quad P(L_0),\quad B,\quad T(R_0),\quad P(L_1).}
+Each shared event occurs once. The variable projection is exactly the required reversal. In the clause projection only the order within the two freely permutable initial batches of sign inputs can change. All room conditions hold. Post moves can be placed first.
+
+\newpage
+\Head{7. Verification and limits}
+\Sub{Membership in NP}
+Check the rational promises and guess the order. At each step other centers are known rational endpoints. Remove their open radius-two discs if contact is allowed, closed discs otherwise. We give details of the planar connectivity test [2] because a feasible path may pass through a single point.
+
+Draw vertical lines through both queries, the left and right extremes of each circle and all circle intersections, merging repeats. On each open slab split at the boundary graphs, which have fixed order. On event lines split at all hits and queries. Keep individual graphs, points, intervals and strips, including unbounded pieces, when free. Every inequality has constant sign on a cell. Connect two kept cells if one contains a point in the closure of the other.
+
+Each cell is path connected. Every such incidence admits a path. Approach a finite limiting ordinate of a strip by interpolating between bounding graphs with interior weights tending to the required weights. Take midpoints when the bounds coalesce and locally truncate unbounded strips beyond the desired point. Arc and interval endpoints follow by continuity. Conversely the union for a graph component is relatively closed in free space. A free limit belongs to the closure of one of its finitely many cells and is therefore joined to it. Finitely many components make each union relatively open too.
+
+There are $O(n^2)$ event lines and $O(n)$ cells per line or slab. Intersections reduce to a line and a circle. Sample slabs at midpoints or one unit beyond outer events. Compare arc heights there and limiting heights on event lines for incidences. Each comparison uses constantly many rational operations and square roots. Eliminate radicals in reverse order by checking signs before squaring, at polynomial bit cost. Even testing all cell pairs takes polynomial time. The certificate never encodes the trajectory.
+
+\Sub{Limits}
+This is a worst-case threshold for short matched pairs with all four foreign distances bounded. It gives no corresponding threshold for general assignments, within-placement separation alone, or straight-only hardness. The displacement bound concerns endpoints, not path length. With an inclusive smaller cap strict contact avoidance can fail at equality. For $h=3/5$ move $(-h,0)$ to $(h,0)$ before $(0,2)$ moves to $(0,2.1)$. The first segment grazes the second disc.
+
+Every fixed real lower promise below $H$ contains a hard family by choosing a larger rational bound below $H$. On promised inputs the same verifier works. Treating the promise as part of a language requires effective comparisons, as supplied by rational bounds here. There is no bit-model assertion for unencoded real inputs.
+
+\Sub{Review}
+The proofs, programs and text were produced with heavy use of AI systems. One independent AI reviewer re-derived the proof, including the geometry and the reduction, and wrote the accompanying checks. No human expert or journal has reviewed this work.
+
+\newpage
+\Head{8. Independent finite tests}
+The supplementary program builds nominal coordinates in hundredths. It tests arbitrary paths without following the prescribed routes. With the mover removed, join stationary nominal centers at distance at most 400. Every such link is forbidden by Section 1. Label a link by the parity difference of its crossings of horizontal rays to the right from the two queries, counting heights in a half-open interval. If binary vertex labels cannot realize these edge differences, some closed walk has odd crossing difference. It separates the queries by winding parity.
+
+For a positive test include links up to 401. In nominal hundredths every actual exclusion lies within radius 200.5 about its nominal site since $q(2.005-\eta)>2$. If the enlarged graph has consistent labels, a free path exists. Indeed enlarge the discs of radius 200.5 slightly, keeping the queries outside and adding no new adjacencies. Avoid the finitely many radii with tangencies or triple intersections. The union boundary now consists of disjoint Jordan curves made of arcs. If the union separated the queries, some boundary curve would separate them by the nesting of disjoint Jordan curves.
+
+Replace each arc by the two radii through its center. At each junction slide the common point inside the convex lens to the midpoint of the two centers. These deformations stay in the union and avoid the queries. A single circle cannot separate two exterior points. Otherwise we obtain an odd walk in the enlarged graph, a contradiction. The program stops if neither test decides. For the tiny cages it tests the actual sites, whose stationary distances in nontrivial path tests avoid four, so the same graph works both ways.
+
+\Sub{Results}
+Across three values of $h$, the code compares 2,433 candidate transitions in 120 small drawings against the room rules, including doomed prefixes in reversed rooms. It tries 86,436 assignment and order combinations on seven tiny instances. On six full drawings the 96 choices of signs before the bridge agree with clause coverage and consistency. One 5,452-disc witness also passes the geometric test for every active move. These finite checks supplement the proof.
+
+\Sub{References}
+\Small{[1] M. Abrahamsen and D. Halperin. Ten Problems in Geobotics. Computing in Geometry and Topology 5(1), Section 4. arXiv:2408.12657.}
+\Small{[2] dIHlHIb. Monotone sliding of unlabeled unit discs is NP-complete. Version 1.0.0, December 2026.}
+\Small{[3] A. Dumitrescu and M. Jiang. On reconfiguration of disks in the plane and related problems. Computational Geometry 46 (2013), Section 4.}
+\Small{[4] M. Abellanas, S. Bereg, F. Hurtado, A. Garc\'ia Olaverri, D. Rappaport and J. Tejel. Moving coins. Computational Geometry 34 (2006), 35--48.}
+\Small{[5] T. Geft, D. Halperin and Y. Nakar. Tractability Frontiers in Multi-Robot Coordination and Geometric Reconfiguration. arXiv:2104.07011, Theorem 1.}
+\Small{[6] B. Banyassady, M. de Berg, K. Bringmann, K. Buchin, H. Fernau, D. Halperin, I. Kostitsyna, Y. Okamoto and S. Slot. Unlabeled Multi-Robot Motion Planning with Tighter Separation Bounds. SoCG 2022, article~12.}
+\Small{[7] T. Farhana, O. Filtser and S. Goldshtein. Unlabeled Multi-Robot Motion Planning with Improved Separation Trade-Offs. SoCG 2026, article 43.}
+\Small{[8] A. Pilz. Planar 3-SAT with a Clause/Variable Cycle. DMTCS 21(3), article 18 (2019), Theorem 10.}
+\end{document}
