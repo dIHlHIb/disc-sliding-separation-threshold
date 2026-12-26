@@ -26,7 +26,7 @@ Run from this directory with standard Python 3.9 or later and assertions enabled
 python3 -B run.py
 ```
 
-The command runs in one process, takes seconds on the development system and compares all output with [expected.txt](expected.txt). The checks are independent of the proposed escape paths. Section 8 explains how ray crossings on two graphs certify either separation or connectivity. An inconclusive test stops the run.
+The command runs in one process and compares all output with [expected.txt](expected.txt). The checks are independent of the proposed escape paths. Section 8 explains how ray crossings on two graphs certify either separation or connectivity. An inconclusive test stops the run.
 
 | Test | Scope |
 | --- | --- |
@@ -54,21 +54,16 @@ This example has 10,600 discs and is infeasible. Each pair contains two rational
 
 ## Partial Lean proof
 
-Lean proves the easy half of the threshold for rational data. If endpoints of
-different pairs are at least √(4 + h²) apart and every displacement is less than
-2h, then straight slides in any order do not touch another disc at any rational
-position along the slide. The same is proved for every number system with the
-listed ring and order laws. That the real numbers satisfy these laws is not
-proved in Lean. It does **not** prove the NP-completeness below the
-threshold, which is the main result, nor that the matching is forced.
+Lean proves the straight-slide half of the threshold for real coordinates and parameters, including the endpoints and uniform continuity of the path. With squared foreign separation at least 4 + h² and displacements strictly below 2h, the segment avoids contact for every choice of stationary starts and goals. The real numbers are constructed from Cauchy sequences of rationals. The original denominator-cleared proof is also included.
 
-Run `sh check.sh` with Python 3 and Lean 4.19.0 on PATH, or set `LEAN` to the executable. It takes a few seconds. See
-[STATUS.md](STATUS.md) for the statement comparison.
+For unit discs with every matched distance positive and strictly below two and every foreign start-to-goal distance at least two, Lean also proves that no start is a goal. If matched distances are strictly below two, the assignment is forced in every schedule with distinct permanent targets, distinct move ranks and clearance from later starts on arrival. Lean does **not** prove the NP-completeness below the threshold, which is the main result, nor the geometric construction.
+
+Run `sh check.sh` with Python 3 and Lean 4.19.0 on PATH, or set `LEAN` to the executable. See [STATUS.md](STATUS.md) for the statement comparison and the [Lean guide](lean/README.md) for the build.
 
 ## Limits and review
 
 The result concerns short matched relocations, with separation across all foreign endpoints. It gives no such threshold for arbitrary assignments, separation only within the two placements or hardness for straight-only paths. A short displacement may require a long detour. The strict cap matters if contact is forbidden. The hardness construction fits every fixed real lower promise below the threshold. The language statement uses rational bounds to make validation effective. Finite tests supplement the general proof.
 
-The proofs, programs and text were produced with heavy use of AI systems. One independent AI reviewer re-derived the proof, including the geometry and the reduction, and wrote the accompanying checks. No human expert or journal has reviewed this work.
+The proofs, programs and text were produced with heavy use of AI systems. For the original version, one independent AI reviewer re-derived the proof, including the geometry and the reduction, and wrote the accompanying checks. The additional Lean results and documentation are AI-assisted. An independent AI reader compared the added Lean statements with the text. No human expert or journal has reviewed this work.
 
 Copyright 2026 dIHlHIb. [MIT for code and data, CC BY 4.0 for text and figures](LICENSE).

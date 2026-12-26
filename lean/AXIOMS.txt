@@ -13,3 +13,9 @@
 'Discs.pairCap' depends on axioms: [propext]
 'Discs.pairSlides' depends on axioms: [propext, Quot.sound]
 'Discs.capSharp' does not depend on any axioms
+'RelRoots.Real.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discs.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discs.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discs.disjointSites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discs.mustMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discs.realSlides' depends on axioms: [propext, Classical.choice, Quot.sound]
