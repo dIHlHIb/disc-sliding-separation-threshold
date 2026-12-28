@@ -77,5 +77,13 @@ def check(work):
 
 
 if __name__ == "__main__":
-    with tempfile.TemporaryDirectory() as directory:
-        check(Path(directory))
+    directory = Path(tempfile.mkdtemp())
+    try:
+        check(directory)
+    finally:
+        for folder in (directory / "RelRoots", directory):
+            if folder.exists():
+                for artifact in folder.iterdir():
+                    if artifact.is_file():
+                        artifact.unlink()
+                folder.rmdir()

@@ -56,7 +56,13 @@ This example has 10,600 discs and is infeasible. Each pair contains two rational
 
 Lean proves the straight-slide half of the threshold for real coordinates and parameters, including the endpoints and uniform continuity of the path. With squared foreign separation at least 4 + h² and displacements strictly below 2h, the segment avoids contact for every choice of stationary starts and goals. The real numbers are constructed from Cauchy sequences of rationals. The original denominator-cleared proof is also included.
 
-For unit discs with every matched distance positive and strictly below two and every foreign start-to-goal distance at least two, Lean also proves that no start is a goal. If matched distances are strictly below two, the assignment is forced in every schedule with distinct permanent targets, distinct move ranks and clearance from later starts on arrival. Lean does **not** prove the NP-completeness below the threshold, which is the main result, nor the geometric construction.
+For the cap two, [the threshold theorem](lean/Threshold.lean) also proves that **every smaller bound admits an infeasible rational instance**. Four posts trap a fifth disc. Each post can be at either endpoint when the fifth disc tries to move. A finite mesh argument rules out every uniformly continuous detour, even with tangency allowed. The proof covers arbitrary assignments by deriving the matching from the paths.
+
+The [order verifier](lean/Verifier.lean) accepts a list of n ranks in the range 0 through n−1 given a correct test for one moving disc. [BridgeOrder.lean](lean/BridgeOrder.lean) proves both directions of the satisfiability argument for the two opposing rows of events after contracting the incidence wires.
+
+**The NP-completeness claim remains partial.** The proofs do not yet realize the event constraints by rooms in the plane or prove a polynomial-time single-disc connectivity test. The five-disc obstruction establishes sharpness of the universal guarantee independently of complexity.
+
+Author dIHlHIb. The new proofs and text are AI-made without human review.
 
 Run `sh check.sh` with Python 3 and Lean 4.19.0 on PATH, or set `LEAN` to the executable. See [STATUS.md](STATUS.md) for the statement comparison and the [Lean guide](lean/README.md) for the build.
 
@@ -64,6 +70,6 @@ Run `sh check.sh` with Python 3 and Lean 4.19.0 on PATH, or set `LEAN` to the ex
 
 The result concerns short matched relocations, with separation across all foreign endpoints. It gives no such threshold for arbitrary assignments, separation only within the two placements or hardness for straight-only paths. A short displacement may require a long detour. The strict cap matters if contact is forbidden. The hardness construction fits every fixed real lower promise below the threshold. The language statement uses rational bounds to make validation effective. Finite tests supplement the general proof.
 
-The proofs, programs and text were produced with heavy use of AI systems. For the original version, one independent AI reviewer re-derived the proof, including the geometry and the reduction, and wrote the accompanying checks. The additional Lean results and documentation are AI-assisted. An independent AI reader compared the added Lean statements with the text. No human expert or journal has reviewed this work.
+The proofs, programs and text were produced with heavy use of AI systems. For the original version, one independent AI reviewer re-derived the proof, including the geometry and the reduction, and wrote the accompanying checks. The additional Lean results and documentation are AI-assisted. An independent AI reader compared the earlier Lean statements with the text. No human expert or journal has reviewed this work.
 
 Copyright 2026 dIHlHIb. [MIT for code and data, CC BY 4.0 for text and figures](LICENSE).
